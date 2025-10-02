@@ -4,15 +4,16 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ComplaintController;
 use App\Http\Controllers\AdminController;
 
-// Public routes
+// Homepage (using complaints/index.blade.php)
 Route::get('/', [ComplaintController::class, 'index'])->name('home');
-Route::post('/complaints', [ComplaintController::class, 'store'])->name('complaints.store');
-Route::get('/complaints/{complaint}', [ComplaintController::class, 'show'])->name('complaints.show');
 
-// Simple admin routes (in production, add proper authentication)
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
-    Route::get('/search', [AdminController::class, 'search'])->name('search');
-    Route::get('/map', [AdminController::class, 'map'])->name('map');
-    Route::patch('/complaints/{complaint}/status', [AdminController::class, 'updateStatus'])->name('complaints.update-status');
+// Separate complaint page (using welcome.blade.php)
+Route::get('/klacht-indienen', [ComplaintController::class, 'create'])->name('complaints.create');
+Route::post('/klacht-indienen', [ComplaintController::class, 'store'])->name('complaints.store');
+
+// Admin routes
+Route::prefix('admin')->group(function () {
+    Route::get('/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
+    Route::put('/complaints/{complaint}', [AdminController::class, 'updateStatus'])->name('admin.complaints.update');
+    Route::get('/complaints/search', [AdminController::class, 'search'])->name('admin.complaints.search');
 });
