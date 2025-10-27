@@ -41,14 +41,13 @@
 
     <div class="container mx-auto px-4 py-8">
         <div class="max-w-3xl mx-auto">
-            <!-- Success Message -->
             @if(session('success'))
                 <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-6">
                     {{ session('success') }}
                 </div>
             @endif
 
-            <!-- Form Header -->
+            <!-- header is here --> 
             <div class="bg-white rounded-lg shadow-lg p-8 mb-6">
                 <h2 class="text-3xl font-bold text-gray-800 mb-4">📝 Nieuwe Klacht Indienen</h2>
                 <p class="text-gray-600 mb-6">Vul onderstaand formulier in om uw klacht over de openbare ruimte te melden.</p>
@@ -79,7 +78,7 @@
                         </div>
                     </div>
 
-                    <!-- Complaint Type -->
+                    <!-- Complaint Type situations -->
                     <div class="mb-6">
                         <label for="type" class="block text-sm font-medium text-gray-700 mb-2">Type Klacht *</label>
                         <select id="type" name="type" required 
@@ -120,6 +119,7 @@
                     </div>
 
                     <!-- Location -->
+
                     <div class="mb-6">
                         <label class="block text-sm font-medium text-gray-700 mb-2">Locatie</label>
                         <button type="button" id="getLocation" 
@@ -134,6 +134,7 @@
                     </div>
 
                     <!-- Submit Button -->
+
                     <div class="flex justify-end">
                         <button type="submit" 
                                 class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition duration-300 font-semibold">
